@@ -202,6 +202,8 @@ Assistant Engineer & IT Officer
     desc: "Certifications",
     run() {
       const list = [
+        "Microsoft Cybersecurity Architect Expert (SC-100)",
+        "Microsoft Security Operations Analyst (SC-200)",
         "AWS Certified Solutions Architect – Associate",
         "ISO/IEC 27001 Lead Auditor – PECB",
         "ISO/IEC 27001:2022 Lead Implementer",
@@ -422,8 +424,8 @@ const KB = [
     answer: "Key tools: IBM QRadar, Splunk, LogRhythm, Wazuh/ELK, Swimlane SOAR, CrowdStrike, Trellix, Palo Alto, Fortinet, Zscaler, Burp Suite, Nessus, Qualys, Mandiant and Cyble, plus AWS and Azure. For research he uses Python, C/C++ and the CARLA simulator. Run 'skills' in the terminal for the full list."
   },
   {
-    keys: ["cert", "certification", "certified", "ceh", "iso", "27001", "rhcsa", "qualification"],
-    answer: "He holds 12 certifications including AWS Solutions Architect – Associate, ISO/IEC 27001 Lead Auditor and Lead Implementer, CEH (Master), Certified SOC Analyst, RHCSA and C)PTE. Run 'certs' in the terminal to see them all."
+    keys: ["cert", "certification", "certified", "microsoft", "sc-100", "sc-200", "sc100", "sc200", "sc", "ceh", "iso", "27001", "rhcsa", "qualification"],
+    answer: "He holds 14 certifications including Microsoft SC-100 and SC-200, AWS Solutions Architect – Associate, ISO/IEC 27001 Lead Auditor and Lead Implementer, CEH (Master), Certified SOC Analyst, RHCSA and C)PTE. Run 'certs' in the terminal to see them all."
   },
   {
     keys: ["education", "degree", "study", "studied", "university", "mba", "msc", "bsc", "gpa"],
