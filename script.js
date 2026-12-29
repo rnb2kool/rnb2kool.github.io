@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   CONFIG — edit these values
+   CONFIG: edit these values
    ========================================================= */
 const CONFIG = {
   name: "Ibnul",
@@ -134,14 +134,14 @@ ${rows}
   whoami: {
     desc: "Who is behind this terminal",
     run() {
-      print(`<span class="dim">guest — but this machine belongs to:</span>
+      print(`<span class="dim">you are guest. This machine belongs to:</span>
 
 <span class="h">${CONFIG.name}</span>  <span class="dim">${CONFIG.fullName}</span>
   role      PhD Researcher, Computer Science @ Victoria University of Wellington
   focus     Adversarial ML · CAN bus intrusion detection · Detection engineering
-  previous  7+ years in IT and banking cybersecurity (SOC, CTI, risk & compliance)
+  previous  7+ years in IT and banking cybersecurity (SOC, CTI, VAPT, SIEM, risk, audit)
   location  Wellington, New Zealand
-  status    <span class="ok">● open to cybersecurity roles in NZ</span> (SOC, threat detection, risk & compliance)`);
+  status    <span class="ok">● open to any cybersecurity role in NZ</span>`);
     }
   },
 
@@ -151,15 +151,14 @@ ${rows}
       print(`<span class="h">── Experience ──────────────────────────────</span>
 
 <span class="accent">BRAC Bank PLC</span>  <span class="dim">Feb 2025 – Aug 2025</span>
-Associate Manager — Cyber Threat Intelligence & SOC
+Associate Manager, Cyber Threat Intelligence & SOC
   › 24x7 Level 2 SOC monitoring, incident investigation and root cause analysis
     across SIEM, SOAR, XDR and honeypot platforms
-  › Built new detection use cases; improved correlation logic and alert quality,
-    reducing analyst workload
-  › Threat hunting, proactive vulnerability analysis, ISO/IEC 27001 audit evidence
+  › Wrote new detection use cases and fixed noisy correlation rules
+  › Threat hunting, vulnerability analysis, ISO/IEC 27001 audit evidence
 
 <span class="accent">Islami Bank Bangladesh PLC</span>  <span class="dim">Dec 2019 – Feb 2025</span>
-Officer — Information & Risk Management Division
+Officer, Information & Risk Management Division
   › Enterprise IT risk assessments across 141+ applications, systems and servers
   › Supported ISO/IEC 27001, PCI DSS, third-party, PwC and Bangladesh Bank audits
   › VAPT of web apps, mobile apps and network infrastructure
@@ -204,15 +203,15 @@ Assistant Engineer & IT Officer
       const list = [
         "Microsoft Cybersecurity Architect Expert (SC-100)",
         "Microsoft Security Operations Analyst (SC-200)",
-        "AWS Certified Solutions Architect – Associate",
-        "ISO/IEC 27001 Lead Auditor – PECB",
+        "AWS Certified Solutions Architect, Associate",
+        "ISO/IEC 27001 Lead Auditor, PECB",
         "ISO/IEC 27001:2022 Lead Implementer",
-        "CEH (Master) – EC-Council",
-        "Certified SOC Analyst – EC-Council",
-        "C)PTE – Mile2",
-        "RHCSA – Red Hat",
-        "CRPO – EU Cyber Academy",
-        "CNSP – The SecOps Group",
+        "CEH (Master), EC-Council",
+        "Certified SOC Analyst, EC-Council",
+        "C)PTE, Mile2",
+        "RHCSA, Red Hat",
+        "CRPO, EU Cyber Academy",
+        "CNSP, The SecOps Group",
         "APIsec Certified Practitioner",
         "Oracle Cloud Infrastructure Foundations",
         "ISO/IEC 20000 ITSM Associate"
@@ -228,18 +227,13 @@ Assistant Engineer & IT Officer
       print(`<span class="h">── Research ────────────────────────────────</span>
 <span class="accent">Adversarial robustness of intrusion detection for autonomous vehicles</span>
 
-Modern vehicles talk over the CAN bus — a protocol with no built-in authentication.
-ML-based intrusion detection systems (IDS) can spot malicious CAN traffic, but they
-can themselves be fooled by carefully crafted adversarial inputs.
+The computers in a car talk over the CAN bus, and nothing on the bus checks who
+sent a message. Intrusion detection systems try to catch the fake ones. I test
+whether an attacker who knows about the detector can get past it, and what it
+would take to stop them.
 
-My PhD at Victoria University of Wellington studies:
-  › adversarial machine learning attacks against CAN bus IDS
-  › how to make in-vehicle detection robust to those attacks
-  › intrusion detection & prevention for autonomous vehicles using the
-    CARLA simulator, machine learning and sensor fusion
-
-Read my published work: ${cmdLink("publications")}
-Want to collaborate? Run ${cmdLink("contact")}.`);
+My first paper was on GPS spoofing, tested in the CARLA simulator: ${cmdLink("publications")}
+To get in touch, run ${cmdLink("contact")}.`);
     }
   },
 
@@ -260,11 +254,11 @@ DOI: ${link("https://doi.org/10.1109/ITNAC71859.2026.11846611", "10.1109/ITNAC71
     desc: "Awards & scholarships",
     run() {
       print(`<span class="h">── Achievements ────────────────────────────</span>
-  🏆 Wellington Doctoral Scholarship
-  🏆 ISACA Digital Trust Scholarship
-  🏆 Cum Laude Award
-  🏆 Dean's Award
-  🏆 4th Place — Smart EV Project (out of 165 groups)
+  * Wellington Doctoral Scholarship
+  * ISACA Digital Trust Scholarship
+  * Cum Laude Award
+  * Dean's Award
+  * 4th place out of 165 groups, Smart EV Project
 
 <span class="h">── Affiliations ────────────────────────────</span>
   IEEE NZ Central Section · IEEE VTS & ITSS Member · IEEE Young Professionals`);
@@ -275,7 +269,7 @@ DOI: ${link("https://doi.org/10.1109/ITNAC71859.2026.11846611", "10.1109/ITNAC71
     desc: "Off duty: Liverpool FC",
     run() {
       print(`<span class="lfc">── Liverpool FC ────────────────────────────</span>
-  Supporter since 2005. <span class="lfc">YNWA</span> ❤️
+  Supporter since 2005. <span class="lfc">YNWA</span>
   Diogo Jota, forever our No. 20.
 
 <span class="dim">Want the terminal in red? Run</span> ${cmdLink("theme red")}`);
@@ -323,7 +317,7 @@ DOI: ${link("https://doi.org/10.1109/ITNAC71859.2026.11846611", "10.1109/ITNAC71
     desc: "Read a file (e.g. cat about.txt)",
     run(args) {
       const f = args[0];
-      if (!f) return print("usage: cat &lt;file&gt;  — try " + cmdLink("ls"), "warn");
+      if (!f) return print("usage: cat &lt;file&gt;, try " + cmdLink("ls"), "warn");
       const target = FILES[f];
       if (!target) return print(`cat: ${esc(f)}: No such file or directory`, "err");
       COMMANDS[target].run([]);
@@ -367,7 +361,7 @@ DOI: ${link("https://doi.org/10.1109/ITNAC71859.2026.11846611", "10.1109/ITNAC71
     run(args) {
       if (args.join(" ").toLowerCase() === "hire-me" || args.join(" ").toLowerCase() === "hire ibnul") {
         print(`<span class="ok">[sudo] access granted.</span>
-Excellent decision. Initiating ${cmdLink("contact")} sequence...`);
+Good call. Opening ${cmdLink("contact")}...`);
         setTimeout(startContact, 600);
       } else {
         print("guest is not in the sudoers file. This incident will be reported. 👀", "err");
@@ -381,7 +375,7 @@ Excellent decision. Initiating ${cmdLink("contact")} sequence...`);
     hidden: true,
     async run() {
       busy = true;
-      for (const s of ["Scanning ports...", "Bypassing firewall...", "Escalating privileges...", "Access denied. Just kidding — ethical hackers only here. 🙂"]) {
+      for (const s of ["Scanning ports...", "Bypassing firewall...", "Escalating privileges...", "Access denied. Just kidding, ethical hackers only here. 🙂"]) {
         print(s, s.startsWith("Access") ? "warn" : "dim");
         await sleep(450);
       }
@@ -392,7 +386,7 @@ Excellent decision. Initiating ${cmdLink("contact")} sequence...`);
 
 function notFound(name) {
   const guess = Object.keys(COMMANDS).find((c) => !COMMANDS[c].hidden && (c.startsWith(name) || name.startsWith(c)));
-  print(`command not found: ${esc(name)}` + (guess ? ` — did you mean ${cmdLink(guess)}?` : `. Type ${cmdLink("help")}.`), "err");
+  print(`command not found: ${esc(name)}` + (guess ? `. Did you mean ${cmdLink(guess)}?` : `. Type ${cmdLink("help")}.`), "err");
 }
 
 /* =========================================================
@@ -401,64 +395,64 @@ function notFound(name) {
 const KB = [
   {
     keys: ["hello", "hi", "hey", "kia ora", "greetings", "yo"],
-    answer: "Kia ora! I'm IBNUL-AI. Ask me about Ibnul's research, experience, skills, certifications or availability."
+    answer: "Kia ora! What would you like to know?"
   },
   {
     keys: ["paper", "papers", "publication", "publish", "published", "itnac", "gps", "spoofing", "doi"],
-    answer: "Ibnul's first PhD paper is \"Evaluation of GPS Spoofing Attacks on Autonomous Vehicles\", with M. Khouzani and I. Welch, published at IEEE ITNAC 2026 in Melbourne. Run 'publications' in the terminal for the full citation and DOI link."
+    answer: "One paper so far, \"Evaluation of GPS Spoofing Attacks on Autonomous Vehicles\", with M. Khouzani and Ian Welch. It was at IEEE ITNAC 2026 in Melbourne and there's a link in the Research section."
   },
   {
     keys: ["liverpool", "lfc", "football", "soccer", "ynwa", "anfield", "club", "team", "hobby", "hobbies"],
-    answer: "Ibnul has supported Liverpool FC since 2005. Run 'liverpool' in the terminal for more. YNWA!"
+    answer: "Liverpool, since 2005. YNWA!"
   },
   {
     keys: ["research", "phd", "thesis", "can bus", "bus", "ids", "adversarial", "vehicle", "automotive", "autonomous", "car", "carla", "machine", "ml"],
-    answer: "His PhD studies adversarial machine learning attacks against CAN bus intrusion detection systems. The CAN bus has no built-in authentication, so ML-based IDS are used to spot malicious traffic — but they can be fooled by crafted inputs. He investigates those attacks and how to make in-vehicle detection robust, using the CARLA simulator, machine learning and sensor fusion."
+    answer: "I test attacks on the intrusion detection systems used in cars. The computers in a car send messages over the CAN bus and nothing checks who sent them, so a detector has to spot the fakes. I look at whether an attacker who knows about the detector can still get past it."
   },
   {
-    keys: ["experience", "work", "worked", "bank", "brac", "islami", "soc", "career", "previous", "background"],
-    answer: "Most recently he was Associate Manager, Cyber Threat Intelligence & SOC at BRAC Bank (2025): Level 2 SOC monitoring, incident investigation, detection use-case development and threat hunting. Before that, 5+ years at Islami Bank Bangladesh in Information & Risk Management: IT risk assessments across 141+ systems, ISO 27001 and PCI DSS audits, VAPT, and implementing IBM QRadar SIEM."
+    keys: ["experience", "banking", "penetration", "pentest", "vapt", "audit", "risk", "incident", "hunting", "work", "worked", "bank", "brac", "islami", "soc", "career", "previous", "background"],
+    answer: "I was at Islami Bank for about five years doing risk assessments, penetration testing, ISO 27001 and PCI DSS audits, dark web monitoring and the QRadar SIEM. Then I moved to BRAC Bank as an Associate Manager in the SOC and threat intelligence team, where I did Level 2 monitoring, investigations, detection rules and threat hunting. My first job was IT support."
   },
   {
-    keys: ["skill", "tool", "siem", "splunk", "qradar", "stack", "technology", "tech", "python", "cloud", "aws", "azure"],
-    answer: "Key tools: IBM QRadar, Splunk, LogRhythm, Wazuh/ELK, Swimlane SOAR, CrowdStrike, Trellix, Palo Alto, Fortinet, Zscaler, Burp Suite, Nessus, Qualys, Mandiant and Cyble, plus AWS and Azure. For research he uses Python, C/C++ and the CARLA simulator. Run 'skills' in the terminal for the full list."
+    keys: ["skill", "skills", "tool", "tools", "siem", "splunk", "qradar", "stack", "technology", "tech", "python", "cloud", "aws", "azure"],
+    answer: "I implemented QRadar at Islami Bank, and I've worked with Splunk, LogRhythm, Wazuh, CrowdStrike and Trellix too. For testing I use Burp Suite, ZAP, Nessus and Qualys. There's a longer list in the Skills section. These days it's mostly Python and the CARLA simulator for my PhD."
   },
   {
     keys: ["cert", "certification", "certified", "microsoft", "sc-100", "sc-200", "sc100", "sc200", "sc", "ceh", "iso", "27001", "rhcsa", "qualification"],
-    answer: "He holds 14 certifications including Microsoft SC-100 and SC-200, AWS Solutions Architect – Associate, ISO/IEC 27001 Lead Auditor and Lead Implementer, CEH (Master), Certified SOC Analyst, RHCSA and C)PTE. Run 'certs' in the terminal to see them all."
+    answer: "I have 14. For SOC work the relevant ones are SC-200 and Certified SOC Analyst, and I also have SC-100, CEH (Master), RHCSA, AWS Solutions Architect Associate and both ISO 27001 Lead Auditor and Lead Implementer. The rest are in the Certifications section."
   },
   {
     keys: ["education", "degree", "study", "studied", "university", "mba", "msc", "bsc", "gpa"],
-    answer: "PhD in Computer Science at Victoria University of Wellington (2025 – present), an MBA in Finance (CGPA 3.84), and an M.Sc. and B.Sc. in Electrical & Electronic Engineering."
+    answer: "I'm doing a PhD in Computer Science at Victoria University of Wellington, which I started in 2025. Before that I did an MBA in Finance, and a master's and bachelor's in Electrical and Electronic Engineering."
   },
   {
-    keys: ["open to work", "looking for work", "hire", "hiring", "available", "availability", "role", "roles", "job", "looking", "open", "opportunity", "opportunities", "position", "intern", "internship", "graduate"],
-    answer: "Yes — Ibnul is looking for cybersecurity roles in New Zealand's technology and financial sectors: security operations, threat detection, and risk & compliance. Email him at ibnul.ec@gmail.com."
+    keys: ["open to work", "looking for work", "hire", "hiring", "available", "availability", "role", "roles", "job", "looking", "open", "opportunity", "opportunities", "position", "want", "intern", "internship", "graduate"],
+    answer: "Yes, I'm looking now. Any security role in New Zealand is fine, whether it's SOC, pentesting, threat intel, cloud, GRC or research. My email is ibnul.ec@gmail.com."
   },
   {
     keys: ["contact", "email", "reach", "linkedin", "message", "connect", "talk"],
-    answer: "Email ibnul.ec@gmail.com or connect on LinkedIn (linkedin.com/in/rnb2kool)."
+    answer: "Email me at ibnul.ec@gmail.com, or find me on LinkedIn at linkedin.com/in/rnb2kool."
   },
   {
     keys: ["where", "location", "based", "wellington", "zealand", "nz", "live"],
-    answer: "He's based in Wellington, New Zealand."
+    answer: "Wellington, New Zealand."
   },
   {
     keys: ["award", "awards", "scholarship", "achievement", "achievements", "prize"],
-    answer: "Awards include the Wellington Doctoral Scholarship, ISACA Digital Trust Scholarship, a Cum Laude Award, a Dean's Award, and 4th place out of 165 groups in the Smart EV Project."
+    answer: "The Wellington Doctoral Scholarship, the ISACA Digital Trust Scholarship, a Cum Laude Award, a Dean's Award, and 4th place out of 165 groups for a Smart EV project."
   },
   {
     keys: ["language", "languages", "speak", "english", "bangla"],
-    answer: "English (professional) and Bangla (native)."
+    answer: "Bangla is my first language, and I work in English."
   },
   {
     keys: ["cv", "resume"],
-    answer: "Use the 'Read my CV' button near the top of the page, or type 'cv' in the terminal."
+    answer: "There's a 'Read my CV' button near the top of the page."
   },
   // Keep this last: specific topics above win a tie
   {
     keys: ["who", "about", "yourself", "introduce", "summary"],
-    answer: "Ibnul (Md. Ibnul Bin Kader Arnub) is a PhD researcher in Computer Science at Victoria University of Wellington, working on the security of intrusion detection for autonomous vehicles. Before that he spent 7+ years in IT and banking cybersecurity — SOC operations, cyber threat intelligence, IT risk and compliance."
+    answer: "I'm Ibnul. I'm doing a PhD on car security in Wellington, and before this I worked in security at two banks in Bangladesh."
   }
 ];
 
@@ -476,13 +470,13 @@ function localAnswer(q) {
   }
   return best
     ? best.answer
-    : "I'm not sure about that one. I can tell you about Ibnul's research, experience, skills, certifications, education or availability — or email him at ibnul.ec@gmail.com.";
+    : "I don't have an answer for that one. Try asking about my research, work, tools or certifications, or email me at ibnul.ec@gmail.com.";
 }
 
 function startAI() {
   mode = "ai";
-  print(`<span class="h">IBNUL-AI v1.0</span> <span class="dim">— neural link established</span>
-Ask me anything about Ibnul: research, experience, skills, certifications, availability.
+  print(`<span class="h">IBNUL-AI </span>
+Ask about my research, work, tools, certifications or the jobs I'm after.
 Type <span class="accent">exit</span> to return to the shell, or <span class="accent">contact</span> to message him.`);
   setPrompt();
 }
@@ -552,7 +546,7 @@ function startContact() {
   mode = "contact";
   contact.step = 0;
   contact.data = {};
-  print(`<span class="h">Secure contact channel opened</span> <span class="dim">[encrypted]</span>
+  print(`<span class="h">Send me a message</span>
 Answer the prompts below. Type <span class="accent">cancel</span> at any time to abort.`);
   setPrompt();
 }
@@ -577,7 +571,7 @@ async function contactStep(line) {
       contact.step = 2;
       break;
     case 2:
-      if (line.length < 5) return print("Message is a bit short — tell me a little more.", "err");
+      if (line.length < 5) return print("That's a bit short. Can you add some detail?", "err");
       contact.data.message = line.slice(0, 5000);
       contact.step = 3;
       print(`<span class="dim">── preview ──</span>
@@ -595,7 +589,7 @@ async function sendMessage() {
   const { name, email, message } = contact.data;
   if (CONFIG.formspreeEndpoint) {
     busy = true;
-    print("Encrypting payload... transmitting", "dim thinking");
+    print("Sending", "dim thinking");
     try {
       const res = await fetch(CONFIG.formspreeEndpoint, {
         method: "POST",
@@ -607,11 +601,11 @@ async function sendMessage() {
       throw new Error(String(res.status));
     } catch (_) {
       busy = false;
-      print("Relay failed — falling back to your email client.", "warn");
+      print("That didn't send. Opening your email app instead.", "warn");
     }
   }
   const subject = encodeURIComponent(`Portfolio contact from ${name}`);
-  const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+  const body = encodeURIComponent(`${message}\n\n${name} (${email})`);
   window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
   endContact("Opening your email client with the message pre-filled...", "ok");
 }
@@ -710,8 +704,8 @@ async function boot() {
     "Loading threat intelligence feeds",
     "Mounting /home/ibnul/research",
     "Starting CAN bus intrusion detection service",
-    "Applying firewall rules (deny all, allow curiosity)",
-    "Session established — TLS 1.3"
+    "Applying firewall rules",
+    "Session ready"
   ];
   for (const l of lines) {
     print(`<span class="ok">[  OK  ]</span> ${l}`, "dim");

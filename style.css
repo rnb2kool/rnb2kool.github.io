@@ -36,10 +36,9 @@ h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.3; }
 .frame { container-type: inline-size; padding-top: 1.5rem; }
 .letters, .bytes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .letter { background: none; border: 0; text-align: left; font-weight: 850; font-stretch: 125%; font-size: 25cqw; line-height: 1; height: 0.98em; }
-.letter span { display: block; margin-left: -0.05em; }
+.letter span { display: inline-block; margin-left: -0.05em; }
 .letter:first-child { display: flex; justify-content: flex-end; }
 .letter:first-child span { margin: 0 0.01em 0 0; }
-.letter:first-child.bad, .letter:last-child.bad { font-stretch: 92%; } /* H and m are wider than I and l */
 .letter:hover { color: #8fe0bd; }
 /* The red disc from the Bangladesh flag, set as a full stop */
 .letter:last-child { position: relative; }

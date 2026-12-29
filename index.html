@@ -10,7 +10,7 @@
   <meta property="og:description" content="PhD researcher in vehicle security, with a background in banking SOC and threat intelligence.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23003d2e'/><path d='M0 50H20V22H50V50H70V22H100' fill='none' stroke='%23fff' stroke-width='9'/><path d='M0 50H20V78H50V50H70V78H100' fill='none' stroke='%23ff6b76' stroke-width='9'/></svg>">
   <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,11 +29,11 @@
       <h1 class="sr">Ibnul</h1>
       <div class="frame" id="frame">
         <div class="letters" role="group" aria-label="The name Ibnul, sent as five bytes of vehicle network data">
-          <button type="button" class="letter" data-i="0" aria-label="Flip a bit in the letter I"><span>I</span></button>
-          <button type="button" class="letter" data-i="1" aria-label="Flip a bit in the letter b"><span>b</span></button>
-          <button type="button" class="letter" data-i="2" aria-label="Flip a bit in the letter n"><span>n</span></button>
-          <button type="button" class="letter" data-i="3" aria-label="Flip a bit in the letter u"><span>u</span></button>
-          <button type="button" class="letter" data-i="4" aria-label="Flip a bit in the letter l"><span>l</span></button>
+          <button type="button" class="letter" data-i="0" aria-label="Tamper with the character I"><span>I</span></button>
+          <button type="button" class="letter" data-i="1" aria-label="Tamper with the character b"><span>b</span></button>
+          <button type="button" class="letter" data-i="2" aria-label="Tamper with the character n"><span>n</span></button>
+          <button type="button" class="letter" data-i="3" aria-label="Tamper with the character u"><span>u</span></button>
+          <button type="button" class="letter" data-i="4" aria-label="Tamper with the character l"><span>l</span></button>
         </div>
         <svg id="wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
           <g id="grid"></g>
@@ -44,7 +44,7 @@
       </div>
 
       <div class="verdict">
-        <p id="verdict" aria-live="polite">This is my name as a CAN frame, the message format inside most cars. Press a letter to tamper with it.</p>
+        <p id="verdict" aria-live="polite">My name, sent as a CAN frame (the messages car computers use to talk to each other). Click a letter to change it.</p>
         <button type="button" id="next" hidden></button>
       </div>
     </div>
@@ -52,9 +52,9 @@
 
   <main id="main">
     <section class="intro wrap">
-      <p class="lead">I’m a PhD researcher at Victoria University of Wellington, studying how attackers slip past the systems that detect intrusions in cars. Before that I worked in banking security, in a SOC, threat intelligence and IT risk.</p>
+      <p class="lead">I'm doing a PhD at Victoria University of Wellington on attacks against car intrusion detection systems. Before that I worked in security at two banks in Bangladesh for more than five years, first on IT risk, audits, penetration testing and the QRadar SIEM at Islami Bank, then in the SOC and threat intelligence team at BRAC Bank.</p>
       <div class="intro-side">
-        <p>I’m looking for security operations, threat detection, or risk and compliance roles in New Zealand.</p>
+        <p>I'm looking for a security job in New Zealand and I'm open to any kind of role, whether that's SOC, pentesting, threat intel, cloud, GRC or research.</p>
         <p class="actions"><a class="btn" href="mailto:ibnul.ec@gmail.com">Email me</a> <a class="btn quiet" href="cv.pdf">Read my CV (PDF)</a></p>
       </div>
     </section>
@@ -62,7 +62,7 @@
     <section id="ask-ai" class="wrap split">
       <h2>Ask my AI assistant</h2>
       <div>
-        <p class="note">Ask about my research, experience, skills or availability. It answers from a set of facts I gave it.</p>
+        <p class="note">Type a question about my work or my PhD. It only knows what I've told it, so email me if it gets stuck.</p>
         <form class="ask-form" id="ask-form">
           <input id="ask-input" type="text" maxlength="300" placeholder="What do you research?" aria-label="Your question" autocomplete="off">
           <button class="btn" type="submit">Ask</button>
@@ -70,12 +70,12 @@
         <div class="chips" id="chips">
           <button type="button">What is your research about?</button>
           <button type="button">What have you published?</button>
-          <button type="button">Which SIEM tools have you used?</button>
+          <button type="button">Which tools have you used?</button>
           <button type="button">Are you open to work?</button>
         </div>
         <div class="reply" aria-live="polite">
           <p class="q" id="ask-q"></p>
-          <p id="ask-a">Kia ora! Type a question, or pick one above.</p>
+          <p id="ask-a">Kia ora! Pick a question above or type your own.</p>
         </div>
       </div>
     </section>
@@ -83,8 +83,8 @@
     <section id="research" class="wrap split">
       <h2>Research</h2>
       <div>
-        <p class="big">Cars talk over the CAN bus, which has no built-in authentication. Machine learning can spot malicious traffic, but carefully crafted inputs can fool it.</p>
-        <p>My PhD looks at adversarial attacks on CAN bus intrusion detection systems, and at how to make detection inside the vehicle hold up against them.</p>
+        <p class="big">The computers in a car talk to each other over the CAN bus, and nothing on the bus checks who sent a message.</p>
+        <p>Intrusion detection systems try to catch fake messages, and a lot of the newer ones use machine learning. I test whether an attacker who knows about the detector can change their messages enough to get past it, and what it would take to stop them.</p>
 
         <article class="paper">
           <h3><a href="https://doi.org/10.1109/ITNAC71859.2026.11846611" target="_blank" rel="noopener noreferrer">Evaluation of GPS Spoofing Attacks on Autonomous Vehicles</a></h3>
@@ -104,9 +104,9 @@
             <h3>BRAC Bank PLC</h3>
             <p class="role">Associate Manager, Cyber Threat Intelligence and SOC</p>
             <ul>
-            <li>Ran 24x7 Level 2 SOC monitoring, incident investigation and root cause analysis across SIEM, SOAR, XDR and honeypots.</li>
-            <li>Built new detection use cases and better correlation logic, which cut analyst workload.</li>
-            <li>Hunted threats, analysed vulnerabilities and prepared ISO/IEC 27001 audit evidence.</li>
+            <li>Level 2 analyst in a 24x7 SOC. Investigated incidents and their root causes using SIEM, SOAR, XDR and honeypots.</li>
+            <li>Wrote new detection use cases and fixed noisy correlation rules so analysts had fewer bad alerts to deal with.</li>
+            <li>Did threat hunting and vulnerability analysis, and put together evidence for ISO/IEC 27001 audits.</li>
             </ul>
           </div>
         </article>
@@ -116,10 +116,10 @@
             <h3>Islami Bank Bangladesh PLC</h3>
             <p class="role">Officer, Information and Risk Management Division</p>
             <ul>
-            <li>Assessed IT risk across 141+ applications, systems and servers.</li>
-            <li>Implemented IBM QRadar SIEM, and led ISO 27001 policy alignment and PCI DSS work.</li>
-            <li>Tested web apps, mobile apps and network infrastructure for vulnerabilities.</li>
-            <li>Supported ISO/IEC 27001, PCI DSS, PwC and Bangladesh Bank audits.</li>
+            <li>Did IT risk assessments for 141+ applications, systems and servers, then followed up on the fixes.</li>
+            <li>Implemented IBM QRadar. Led the ISO 27001 policy alignment and PCI DSS work.</li>
+            <li>Ran vulnerability assessments and penetration tests on web apps, mobile apps and the network.</li>
+            <li>Worked with auditors from PwC and Bangladesh Bank, and watched the dark web for leaked data.</li>
             </ul>
           </div>
         </article>
@@ -129,7 +129,7 @@
             <h3>Suprov Spinning Limited</h3>
             <p class="role">Assistant Engineer and IT Officer</p>
             <ul>
-            <li>Supported hardware, software and networks, and reported on inventory and usage.</li>
+            <li>IT support for hardware, software and the network, plus inventory and usage reports.</li>
             </ul>
           </div>
         </article>
@@ -175,7 +175,7 @@
     </section>
 
     <section id="education" class="wrap split">
-      <h2>Education and awards</h2>
+      <h2>Education</h2>
       <div class="pair">
         <div>
           <h3>Degrees</h3>
@@ -192,7 +192,7 @@
             <li>Wellington Doctoral Scholarship</li>
             <li>ISACA Digital Trust Scholarship</li>
             <li>Cum Laude Award</li>
-            <li>Dean’s Award</li>
+            <li>Dean's Award</li>
             <li>4th place of 165 groups, Smart EV Project</li>
           </ul>
           <h3>Memberships</h3>
@@ -208,14 +208,14 @@
     <section id="liverpool" class="lfc-band">
       <div class="wrap">
         <h2>Liverpool since 2005</h2>
-        <p>The other thing I follow closely. Diogo Jota, forever our No. 20. YNWA.</p>
+        <p>Diogo Jota, forever our No. 20. YNWA.</p>
       </div>
     </section>
 
     <section id="terminal-section" class="wrap">
       <div class="term-head">
-        <h2>Prefer a command line?</h2>
-        <p>Everything on this page is in here too. Type a command, or ask the assistant a question.</p>
+        <h2>Terminal</h2>
+        <p>My old site was just this terminal, so I kept it. Type help to see the commands.</p>
       </div>
       <div class="window" id="window">
         <div id="terminal" role="log" aria-label="Terminal">
@@ -247,7 +247,7 @@
     </div>
   </footer>
 
-  <script src="frame.js"></script>
-  <script src="script.js"></script>
+  <script src="frame.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

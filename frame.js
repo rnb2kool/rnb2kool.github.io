@@ -38,18 +38,39 @@
     return d;
   }
 
+  // A different letter or number on every click
+  const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  function randomByte(i) {
+    let b;
+    do b = CHARS.charCodeAt(Math.floor(Math.random() * CHARS.length));
+    while (b === data[i] || b === original[i]);
+    return b;
+  }
+
+  // Narrow a wide character until it fits above its own byte
+  function fit(el, changed) {
+    const span = el.firstElementChild;
+    span.style.fontStretch = "";
+    if (!changed) return;
+    for (const width of [125, 110, 95, 80, 62]) {
+      span.style.fontStretch = `${width}%`;
+      if (span.offsetWidth <= el.clientWidth * 0.98) break;
+    }
+  }
+
   function draw() {
     const changed = data.map((b, i) => b !== original[i]);
     letters.forEach((el, i) => {
       const c = String.fromCharCode(data[i]);
       el.firstElementChild.textContent = c;
-      el.setAttribute("aria-label", `Flip a bit in the letter ${c}`);
+      el.setAttribute("aria-label", `Tamper with the character ${c}`);
       el.classList.toggle("bad", changed[i]);
+      fit(el, changed[i]);
     });
     document.getElementById("can-h").setAttribute("d", wave((b) => (b ? 58 : 6)));
     document.getElementById("can-l").setAttribute("d", wave((b) => (b ? 62 : 114)));
     document.getElementById("grid").innerHTML =
-      changed.map((c, i) => (c ? `<rect x="${(i * 8 + 7) * W}" y="0" width="${W}" height="120"/>` : "")).join("") +
+      data.flatMap((b, i) => bits(b ^ original[i], 8)).map((c, k) => (c ? `<rect x="${k * W}" y="0" width="${W}" height="120"/>` : "")).join("") +
       [0, 1, 2, 3, 4, 5].map((i) => `<line x1="${i * 200}" x2="${i * 200}" y1="0" y2="120"/>`).join("");
     document.getElementById("bytes").innerHTML =
       data.map((b, i) => `<span class="${changed[i] ? "bad" : ""}">0x${hex(b)}</span>`).join("");
@@ -57,22 +78,21 @@
     const crc = crc15(data);
     const forged = changed.some(Boolean);
     if (!forged) {
-      verdict.textContent = "This is my name as a CAN frame, the message format inside most cars. Press a letter to tamper with it.";
+      verdict.textContent = "My name, sent as a CAN frame (the messages car computers use to talk to each other). Click a letter to change it.";
       next.hidden = true;
     } else if (crc !== sentCrc) {
-      verdict.textContent = `You flipped a bit. The checksum should now be 0x${hex(crc, 4)} but the frame still says 0x${hex(sentCrc, 4)}, so the receiver drops it.`;
-      next.textContent = "Recompute the checksum";
+      verdict.textContent = `The data now needs checksum 0x${hex(crc, 4)} but the frame still carries 0x${hex(sentCrc, 4)}, so the receiver throws it away.`;
+      next.textContent = "Fix the checksum";
       next.hidden = false;
     } else {
-      verdict.textContent = "The checksum matches, so the receiver accepts your forged frame. CAN never checks who sent it. Catching that is what my research is about.";
-      next.textContent = "Restore my name";
+      verdict.textContent = "The checksum is right again and the receiver accepts your fake frame, because CAN has no way to check who sent it. My PhD is about catching frames like this one.";
+      next.textContent = "Put my name back";
       next.hidden = false;
     }
   }
 
   letters.forEach((el, i) => el.addEventListener("click", () => {
-    data[i] ^= 1;
-    if (data.every((b, k) => b === original[k])) sentCrc = crc15(original);
+    data[i] = randomByte(i);
     draw();
   }));
   next.addEventListener("click", () => {
