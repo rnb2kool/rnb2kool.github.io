@@ -4,7 +4,8 @@
    CONFIG — edit these values
    ========================================================= */
 const CONFIG = {
-  name: "Md. Ibnul Bin Kader Arnub",
+  name: "Ibnul",
+  fullName: "Md. Ibnul Bin Kader Arnub",
   host: "sec-lab",
   email: "ibnul.ec@gmail.com",
   linkedin: "https://linkedin.com/in/rnb2kool",
@@ -64,7 +65,7 @@ function setPrompt() {
   const contactLabels = ["name", "email", "message", "send? (y/n)"];
   $prompt.innerHTML = {
     shell: `<span class="p-user">guest</span>@<span class="p-host">${CONFIG.host}</span>:<span class="p-path">~</span>$`,
-    ai: `<span class="p-ai">ai@arnub</span> &gt;`,
+    ai: `<span class="p-ai">ai@ibnul</span> &gt;`,
     contact: `<span class="p-warn">${contactLabels[contact.step]}</span> &gt;`
   }[mode];
 }
@@ -81,16 +82,16 @@ const cmdLink = (name) => `<a class="cmd-name" data-cmd="${name}">${name}</a>`;
    Content
    ========================================================= */
 const BANNER = String.raw`
-    _    ____  _   _ _   _ ____
-   / \  |  _ \| \ | | | | | __ )
-  / _ \ | |_) |  \| | | | |  _ \
- / ___ \|  _ <| |\  | |_| | |_) |
-/_/   \_\_| \_\_| \_|\___/|____/
+ ___ ____  _   _ _   _ _
+|_ _| __ )| \ | | | | | |
+ | ||  _ \|  \| | | | | |
+ | || |_) | |\  | |_| | |___
+|___|____/|_| \_|\___/|_____|
 `;
 
 function showBanner() {
   print(esc(BANNER), "banner");
-  print("[ ARNUB :: SEC-LAB ]", "banner-sm");
+  print("[ IBNUL :: SEC-LAB ]", "banner-sm");
   print(`<span class="h">${CONFIG.name}</span>
 <span class="dim">PhD Researcher in Cybersecurity</span>
 
@@ -105,7 +106,9 @@ const FILES = {
   "skills.json": "skills",
   "certs.txt": "certs",
   "research.md": "research",
+  "publications.bib": "publications",
   "achievements.txt": "achievements",
+  "liverpool.txt": "liverpool",
   "contact.sh": "contact",
   "cv.pdf": "cv"
 };
@@ -133,10 +136,10 @@ ${rows}
     run() {
       print(`<span class="dim">guest — but this machine belongs to:</span>
 
-<span class="h">${CONFIG.name}</span>
+<span class="h">${CONFIG.name}</span>  <span class="dim">${CONFIG.fullName}</span>
   role      PhD Researcher, Computer Science @ Victoria University of Wellington
   focus     Adversarial ML · CAN bus intrusion detection · Detection engineering
-  previous  7+ years in banking cybersecurity (SOC, CTI, IT risk & compliance)
+  previous  7+ years in IT and banking cybersecurity (SOC, CTI, risk & compliance)
   location  Wellington, New Zealand
   status    <span class="ok">● open to cybersecurity roles in NZ</span> (SOC, threat detection, risk & compliance)`);
     }
@@ -233,7 +236,21 @@ My PhD at Victoria University of Wellington studies:
   › intrusion detection & prevention for autonomous vehicles using the
     CARLA simulator, machine learning and sensor fusion
 
+Read my published work: ${cmdLink("publications")}
 Want to collaborate? Run ${cmdLink("contact")}.`);
+    }
+  },
+
+  publications: {
+    desc: "Published papers",
+    run() {
+      print(`<span class="h">── Publications ────────────────────────────</span>
+<span class="dim">[1] 2026 · Conference paper · IEEE ITNAC</span>
+<span class="accent">Evaluation of GPS Spoofing Attacks on Autonomous Vehicles</span>
+<span class="ok">M. I. B. K. Arnub</span>, M. Khouzani and I. Welch
+2026 IEEE 36th International Telecommunication Networks and Applications
+Conference (ITNAC), Melbourne, Australia, 2026, pp. 1–8.
+DOI: ${link("https://doi.org/10.1109/ITNAC71859.2026.11846611", "10.1109/ITNAC71859.2026.11846611")}`);
     }
   },
 
@@ -252,8 +269,19 @@ Want to collaborate? Run ${cmdLink("contact")}.`);
     }
   },
 
+  liverpool: {
+    desc: "Off duty: Liverpool FC",
+    run() {
+      print(`<span class="lfc">── Liverpool FC ────────────────────────────</span>
+  Supporter since 2005. <span class="lfc">YNWA</span> ❤️
+  Diogo Jota, forever our No. 20.
+
+<span class="dim">Want the terminal in red? Run</span> ${cmdLink("theme red")}`);
+    }
+  },
+
   ask: {
-    desc: "Chat with ARNUB-AI (e.g. ask what is your research?)",
+    desc: "Chat with IBNUL-AI (e.g. ask what is your research?)",
     async run(args) {
       if (args.length) await answer(args.join(" "));
       else startAI();
@@ -301,14 +329,12 @@ Want to collaborate? Run ${cmdLink("contact")}.`);
   },
 
   theme: {
-    desc: "Switch colour: green | amber | cyan | red",
+    desc: "Switch colour: green | blue | cyan | red",
     run(args) {
       const t = (args[0] || "").toLowerCase();
-      const themes = ["green", "amber", "cyan", "red"];
+      const themes = ["green", "blue", "cyan", "red"];
       if (!themes.includes(t)) return print(`usage: theme &lt;${themes.join(" | ")}&gt;`, "warn");
-      if (t === "green") delete document.documentElement.dataset.theme;
-      else document.documentElement.dataset.theme = t;
-      refreshMatrixColor();
+      document.getElementById("window").dataset.theme = t;
       print(`Theme set to ${t}.`, "ok");
     }
   },
@@ -328,11 +354,16 @@ Want to collaborate? Run ${cmdLink("contact")}.`);
 
   clear: { desc: "Clear the screen", run() { $out.innerHTML = ""; } },
 
+  /* ---- hidden aliases ---- */
+  papers: { hidden: true, run() { COMMANDS.publications.run(); } },
+  lfc: { hidden: true, run() { COMMANDS.liverpool.run(); } },
+  ynwa: { hidden: true, run() { COMMANDS.liverpool.run(); } },
+
   /* ---- hidden easter eggs ---- */
   sudo: {
     hidden: true,
     run(args) {
-      if (args.join(" ").toLowerCase() === "hire-me" || args.join(" ").toLowerCase() === "hire arnub") {
+      if (args.join(" ").toLowerCase() === "hire-me" || args.join(" ").toLowerCase() === "hire ibnul") {
         print(`<span class="ok">[sudo] access granted.</span>
 Excellent decision. Initiating ${cmdLink("contact")} sequence...`);
         setTimeout(startContact, 600);
@@ -368,11 +399,15 @@ function notFound(name) {
 const KB = [
   {
     keys: ["hello", "hi", "hey", "kia ora", "greetings", "yo"],
-    answer: "Kia ora! I'm ARNUB-AI. Ask me about Arnub's research, experience, skills, certifications or availability."
+    answer: "Kia ora! I'm IBNUL-AI. Ask me about Ibnul's research, experience, skills, certifications or availability."
   },
   {
-    keys: ["who", "about", "yourself", "introduce", "summary", "arnub"],
-    answer: "Arnub (Md. Ibnul Bin Kader Arnub) is a PhD researcher in Computer Science at Victoria University of Wellington, working on the security of intrusion detection for autonomous vehicles. Before that he spent 7+ years in banking cybersecurity — SOC operations, cyber threat intelligence, IT risk and compliance."
+    keys: ["paper", "papers", "publication", "publish", "published", "itnac", "gps", "spoofing", "doi"],
+    answer: "Ibnul's first PhD paper is \"Evaluation of GPS Spoofing Attacks on Autonomous Vehicles\", with M. Khouzani and I. Welch, published at IEEE ITNAC 2026 in Melbourne. Run 'publications' in the terminal for the full citation and DOI link."
+  },
+  {
+    keys: ["liverpool", "lfc", "football", "soccer", "ynwa", "anfield", "club", "team", "hobby", "hobbies"],
+    answer: "Ibnul has supported Liverpool FC since 2005. Run 'liverpool' in the terminal for more. YNWA!"
   },
   {
     keys: ["research", "phd", "thesis", "can bus", "bus", "ids", "adversarial", "vehicle", "automotive", "autonomous", "car", "carla", "machine", "ml"],
@@ -384,23 +419,23 @@ const KB = [
   },
   {
     keys: ["skill", "tool", "siem", "splunk", "qradar", "stack", "technology", "tech", "python", "cloud", "aws", "azure"],
-    answer: "Key tools: IBM QRadar, Splunk, LogRhythm, Wazuh/ELK, Swimlane SOAR, CrowdStrike, Trellix, Palo Alto, Fortinet, Zscaler, Burp Suite, Nessus, Qualys, Mandiant and Cyble, plus AWS and Azure. For research he uses Python, C/C++ and the CARLA simulator. Run 'skills' for the full list."
+    answer: "Key tools: IBM QRadar, Splunk, LogRhythm, Wazuh/ELK, Swimlane SOAR, CrowdStrike, Trellix, Palo Alto, Fortinet, Zscaler, Burp Suite, Nessus, Qualys, Mandiant and Cyble, plus AWS and Azure. For research he uses Python, C/C++ and the CARLA simulator. Run 'skills' in the terminal for the full list."
   },
   {
     keys: ["cert", "certification", "certified", "ceh", "iso", "27001", "rhcsa", "qualification"],
-    answer: "He holds 12 certifications including AWS Solutions Architect – Associate, ISO/IEC 27001 Lead Auditor and Lead Implementer, CEH (Master), Certified SOC Analyst, RHCSA and C)PTE. Run 'certs' to see them all."
+    answer: "He holds 12 certifications including AWS Solutions Architect – Associate, ISO/IEC 27001 Lead Auditor and Lead Implementer, CEH (Master), Certified SOC Analyst, RHCSA and C)PTE. Run 'certs' in the terminal to see them all."
   },
   {
     keys: ["education", "degree", "study", "studied", "university", "mba", "msc", "bsc", "gpa"],
     answer: "PhD in Computer Science at Victoria University of Wellington (2025 – present), an MBA in Finance (CGPA 3.84), and an M.Sc. and B.Sc. in Electrical & Electronic Engineering."
   },
   {
-    keys: ["hire", "hiring", "available", "availability", "role", "roles", "job", "looking", "open", "opportunity", "opportunities", "position", "intern", "internship", "graduate"],
-    answer: "Yes — Arnub is looking for cybersecurity roles in New Zealand's technology and financial sectors: security operations, threat detection, and risk & compliance. Type 'contact' to send him a message directly."
+    keys: ["open to work", "looking for work", "hire", "hiring", "available", "availability", "role", "roles", "job", "looking", "open", "opportunity", "opportunities", "position", "intern", "internship", "graduate"],
+    answer: "Yes — Ibnul is looking for cybersecurity roles in New Zealand's technology and financial sectors: security operations, threat detection, and risk & compliance. Email him at ibnul.ec@gmail.com."
   },
   {
     keys: ["contact", "email", "reach", "linkedin", "message", "connect", "talk"],
-    answer: "The fastest route is the 'contact' command, which sends him a message from this terminal. You can also email ibnul.ec@gmail.com or connect on LinkedIn (linkedin.com/in/rnb2kool)."
+    answer: "Email ibnul.ec@gmail.com or connect on LinkedIn (linkedin.com/in/rnb2kool)."
   },
   {
     keys: ["where", "location", "based", "wellington", "zealand", "nz", "live"],
@@ -416,7 +451,12 @@ const KB = [
   },
   {
     keys: ["cv", "resume"],
-    answer: "Type 'cv' to open his CV as a PDF."
+    answer: "Use the 'Read my CV' button near the top of the page, or type 'cv' in the terminal."
+  },
+  // Keep this last: specific topics above win a tie
+  {
+    keys: ["who", "about", "yourself", "introduce", "summary"],
+    answer: "Ibnul (Md. Ibnul Bin Kader Arnub) is a PhD researcher in Computer Science at Victoria University of Wellington, working on the security of intrusion detection for autonomous vehicles. Before that he spent 7+ years in IT and banking cybersecurity — SOC operations, cyber threat intelligence, IT risk and compliance."
   }
 ];
 
@@ -434,13 +474,13 @@ function localAnswer(q) {
   }
   return best
     ? best.answer
-    : "I'm not sure about that one. I can tell you about Arnub's research, experience, skills, certifications, education or availability — or type 'contact' to ask him directly.";
+    : "I'm not sure about that one. I can tell you about Ibnul's research, experience, skills, certifications, education or availability — or email him at ibnul.ec@gmail.com.";
 }
 
 function startAI() {
   mode = "ai";
-  print(`<span class="h">ARNUB-AI v1.0</span> <span class="dim">— neural link established</span>
-Ask me anything about Arnub: research, experience, skills, certifications, availability.
+  print(`<span class="h">IBNUL-AI v1.0</span> <span class="dim">— neural link established</span>
+Ask me anything about Ibnul: research, experience, skills, certifications, availability.
 Type <span class="accent">exit</span> to return to the shell, or <span class="accent">contact</span> to message him.`);
   setPrompt();
 }
@@ -456,9 +496,7 @@ async function aiStep(line) {
   await answer(line);
 }
 
-async function answer(q) {
-  busy = true;
-  const thinking = print("analysing query", "dim thinking");
+async function getReply(q) {
   let reply = null;
   if (CONFIG.aiEndpoint) {
     try {
@@ -471,10 +509,39 @@ async function answer(q) {
     } catch (_) { /* fall through to offline assistant */ }
   }
   if (!reply) { await sleep(400); reply = localAnswer(q); }
-  thinking.remove();
   aiHistory.push({ role: "user", content: q }, { role: "assistant", content: reply });
+  return reply;
+}
+
+async function answer(q) {
+  busy = true;
+  const thinking = print("analysing query", "dim thinking");
+  const reply = await getReply(q);
+  thinking.remove();
   await typeOut(reply);
 }
+
+// "Ask my AI assistant" section on the page
+const $askInput = document.getElementById("ask-input");
+const $askA = document.getElementById("ask-a");
+let askId = 0;
+async function askOnPage(q) {
+  if (!q) return $askInput.focus();
+  const id = ++askId;
+  document.getElementById("ask-q").textContent = q;
+  $askA.textContent = "Thinking...";
+  const reply = await getReply(q);
+  if (id === askId) $askA.textContent = reply;
+}
+document.getElementById("ask-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  askOnPage($askInput.value.trim());
+  $askInput.value = "";
+});
+document.getElementById("chips").addEventListener("click", (e) => {
+  const chip = e.target.closest("button");
+  if (chip) askOnPage(chip.textContent);
+});
 
 /* =========================================================
    Interactive contact form
@@ -534,7 +601,7 @@ async function sendMessage() {
         body: JSON.stringify({ name, email, message, _subject: `Portfolio contact from ${name}` })
       });
       busy = false;
-      if (res.ok) return endContact("✔ Message delivered. Arnub will get back to you soon.", "ok");
+      if (res.ok) return endContact("✔ Message delivered. Ibnul will get back to you soon.", "ok");
       throw new Error(String(res.status));
     } catch (_) {
       busy = false;
@@ -620,50 +687,15 @@ document.addEventListener("click", async (e) => {
     if (busy) return;
     if (mode !== "shell") { mode = "shell"; setPrompt(); }
     await runLine(el.dataset.cmd);
-    $in.focus();
+    $in.focus({ preventScroll: true });
     return;
   }
   // Focus the input when clicking the terminal (unless selecting text or clicking a link)
   if (e.target.closest("#terminal") && !e.target.closest("a") && !window.getSelection().toString()) {
-    $in.focus();
+    $in.focus({ preventScroll: true });
   }
 });
-document.addEventListener("keydown", () => { skipBoot = true; }, { once: true });
-
-/* =========================================================
-   Matrix rain background
-   ========================================================= */
-const canvas = document.getElementById("matrix");
-const ctx = canvas.getContext("2d");
-const glyphs = "01アイウエオカキクケコサシスセソ<>/{}[]#$%&*+=".split("");
-let drops = [];
-let matrixColor = "#00ff9c";
-const fontSize = 16;
-
-function refreshMatrixColor() {
-  matrixColor = getComputedStyle(document.documentElement).getPropertyValue("--fg").trim() || "#00ff9c";
-}
-function resizeMatrix() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  drops = Array(Math.ceil(canvas.width / fontSize)).fill(0).map(() => Math.random() * -50);
-}
-function drawMatrix() {
-  ctx.fillStyle = "rgba(5, 8, 13, 0.08)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = matrixColor;
-  ctx.font = `${fontSize}px monospace`;
-  drops.forEach((y, i) => {
-    ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * fontSize, y * fontSize);
-    drops[i] = y * fontSize > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
-  });
-}
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  resizeMatrix();
-  refreshMatrixColor();
-  window.addEventListener("resize", resizeMatrix);
-  setInterval(drawMatrix, 55);
-}
+$in.addEventListener("keydown", () => { skipBoot = true; }, { once: true });
 
 /* =========================================================
    Boot sequence
@@ -674,7 +706,7 @@ async function boot() {
   const lines = [
     "Initialising secure kernel",
     "Loading threat intelligence feeds",
-    "Mounting /home/arnub/research",
+    "Mounting /home/ibnul/research",
     "Starting CAN bus intrusion detection service",
     "Applying firewall rules (deny all, allow curiosity)",
     "Session established — TLS 1.3"
@@ -686,7 +718,11 @@ async function boot() {
   print("");
   showBanner();
   busy = false;
-  $in.focus();
 }
 
-boot();
+// Start the terminal when it scrolls into view
+new IntersectionObserver((entries, observer) => {
+  if (!entries.some((e) => e.isIntersecting)) return;
+  observer.disconnect();
+  boot();
+}).observe(document.getElementById("window"));
