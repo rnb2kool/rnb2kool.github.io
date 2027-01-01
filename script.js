@@ -148,18 +148,23 @@ ${rows}
     run() {
       print(`<span class="h">── Experience ──────────────────────────────</span>
 
-<span class="accent">Banking Cybersecurity</span>  <span class="dim">Dec 2019 – Aug 2025</span>
-Security Operations, Threat Intelligence & IT Risk
-  › Implemented IBM QRadar SIEM
-  › Level 2 SOC monitoring, incident investigation and root cause analysis
-  › Detection use case development, correlation rule tuning and threat hunting
-  › Vulnerability assessments and penetration testing across web, mobile and networks
-  › IT risk assessments, security audits, ISO/IEC 27001 policy alignment and PCI DSS
-  › Threat intelligence and dark web exposure monitoring
+<span class="accent">BRAC Bank PLC</span>  <span class="dim">Feb 2025 – Aug 2025</span>
+Associate Manager, Cyber Threat Intelligence & SOC
+
+<span class="accent">Islami Bank Bangladesh PLC</span>  <span class="dim">Dec 2019 – Feb 2025</span>
+Officer, Information & Risk Management Division
 
 <span class="accent">Suprov Spinning Limited</span>  <span class="dim">Jun 2017 – Mar 2019</span>
 Assistant Engineer & IT Officer
-  › IT support across hardware, software and networks; inventory & usage reporting`);
+
+<span class="h">── Cybersecurity Experience ─────────────────</span>
+  › Implemented IBM QRadar SIEM
+  › Level 2 SOC operations and incident investigation
+  › Detection engineering and correlation rule tuning
+  › Cyber threat intelligence, threat hunting and dark web monitoring
+  › Vulnerability assessment and penetration testing (VAPT)
+  › IT risk assessment and security audits
+  › ISO/IEC 27001 policy alignment and PCI DSS initiatives`);
     }
   },
 
@@ -394,8 +399,8 @@ const KB = [
     answer: "I test attacks on the intrusion detection systems used in cars. The computers in a car send messages over the CAN bus and nothing checks who sent them, so a detector has to spot the fakes. I look at whether an attacker who knows about the detector can still get past it."
   },
   {
-    keys: ["experience", "banking", "penetration", "pentest", "vapt", "audit", "risk", "incident", "hunting", "work", "worked", "bank", "soc", "career", "previous", "background"],
-    answer: "I have more than five years of banking cybersecurity experience across SIEM implementation, Level 2 SOC operations, incident investigation, detection engineering, threat hunting, penetration testing, IT risk and compliance. I implemented IBM QRadar SIEM and also have an earlier background in IT support."
+    keys: ["experience", "banking", "penetration", "pentest", "vapt", "audit", "risk", "incident", "hunting", "work", "worked", "bank", "brac", "islami", "suprov", "soc", "career", "previous", "background"],
+    answer: "I worked at BRAC Bank PLC (Feb 2025 – Aug 2025), Islami Bank Bangladesh PLC (Dec 2019 – Feb 2025), and Suprov Spinning Limited (Jun 2017 – Mar 2019), with more than five years of banking cybersecurity experience across SIEM implementation, Level 2 SOC operations, incident investigation, detection engineering, threat hunting, penetration testing, IT risk and compliance. I implemented IBM QRadar SIEM. My cybersecurity experience is presented separately from my employers."
   },
   {
     keys: ["skill", "skills", "tool", "tools", "siem", "splunk", "qradar", "stack", "technology", "tech", "python", "cloud", "aws", "azure"],
@@ -411,7 +416,7 @@ const KB = [
   },
   {
     keys: ["open to work", "looking for work", "hire", "hiring", "available", "availability", "role", "roles", "job", "looking", "open", "opportunity", "opportunities", "position", "want", "intern", "internship", "graduate"],
-    answer: "Yes, I'm looking now. Any security role in New Zealand is fine, whether it's SOC, pentesting, threat intel, cloud, GRC or research. My email is ibnul.ec@gmail.com."
+    answer: "Yes, I'm looking now. Any cybersecurity role in New Zealand is fine, whether it's SOC, pentesting, threat intel, cloud, GRC or research. My email is ibnul.ec@gmail.com."
   },
   {
     keys: ["contact", "email", "reach", "linkedin", "message", "connect", "talk"],
