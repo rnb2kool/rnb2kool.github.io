@@ -10,7 +10,6 @@ const CONFIG = {
   email: "ibnul.ec@gmail.com",
   linkedin: "https://linkedin.com/in/rnb2kool",
   github: "https://github.com/rnb2kool",   // <-- change
-  cvFile: "cv.pdf",                             // upload your CV to the repo with this name
   // Contact form delivery. Create a free form at https://formspree.io and paste its endpoint,
   // e.g. "https://formspree.io/f/abcdwxyz". Leave empty to fall back to the visitor's email app.
   formspreeEndpoint: "",
@@ -109,8 +108,7 @@ const FILES = {
   "publications.bib": "publications",
   "achievements.txt": "achievements",
   "liverpool.txt": "liverpool",
-  "contact.sh": "contact",
-  "cv.pdf": "cv"
+  "contact.sh": "contact"
 };
 
 /* =========================================================
@@ -150,20 +148,14 @@ ${rows}
     run() {
       print(`<span class="h">── Experience ──────────────────────────────</span>
 
-<span class="accent">BRAC Bank PLC</span>  <span class="dim">Feb 2025 – Aug 2025</span>
-Associate Manager, Cyber Threat Intelligence & SOC
-  › 24x7 Level 2 SOC monitoring, incident investigation and root cause analysis
-    across SIEM, SOAR, XDR and honeypot platforms
-  › Wrote new detection use cases and fixed noisy correlation rules
-  › Threat hunting, vulnerability analysis, ISO/IEC 27001 audit evidence
-
-<span class="accent">Islami Bank Bangladesh PLC</span>  <span class="dim">Dec 2019 – Feb 2025</span>
-Officer, Information & Risk Management Division
-  › Enterprise IT risk assessments across 141+ applications, systems and servers
-  › Supported ISO/IEC 27001, PCI DSS, third-party, PwC and Bangladesh Bank audits
-  › VAPT of web apps, mobile apps and network infrastructure
-  › Implemented IBM QRadar SIEM; led ISO 27001 policy alignment & PCI DSS initiatives
-  › Dark Web exposure and threat intelligence monitoring
+<span class="accent">Banking Cybersecurity</span>  <span class="dim">Dec 2019 – Aug 2025</span>
+Security Operations, Threat Intelligence & IT Risk
+  › Implemented IBM QRadar SIEM
+  › Level 2 SOC monitoring, incident investigation and root cause analysis
+  › Detection use case development, correlation rule tuning and threat hunting
+  › Vulnerability assessments and penetration testing across web, mobile and networks
+  › IT risk assessments, security audits, ISO/IEC 27001 policy alignment and PCI DSS
+  › Threat intelligence and dark web exposure monitoring
 
 <span class="accent">Suprov Spinning Limited</span>  <span class="dim">Jun 2017 – Mar 2019</span>
 Assistant Engineer & IT Officer
@@ -298,14 +290,6 @@ DOI: ${link("https://doi.org/10.1109/ITNAC71859.2026.11846611", "10.1109/ITNAC71
     }
   },
 
-  cv: {
-    desc: "Open my CV (PDF)",
-    run() {
-      print(`Opening ${link(CONFIG.cvFile, CONFIG.cvFile)} ...`, "dim");
-      window.open(CONFIG.cvFile, "_blank", "noopener");
-    }
-  },
-
   ls: {
     desc: "List files",
     run() {
@@ -410,12 +394,12 @@ const KB = [
     answer: "I test attacks on the intrusion detection systems used in cars. The computers in a car send messages over the CAN bus and nothing checks who sent them, so a detector has to spot the fakes. I look at whether an attacker who knows about the detector can still get past it."
   },
   {
-    keys: ["experience", "banking", "penetration", "pentest", "vapt", "audit", "risk", "incident", "hunting", "work", "worked", "bank", "brac", "islami", "soc", "career", "previous", "background"],
-    answer: "I was at Islami Bank for about five years doing risk assessments, penetration testing, ISO 27001 and PCI DSS audits, dark web monitoring and the QRadar SIEM. Then I moved to BRAC Bank as an Associate Manager in the SOC and threat intelligence team, where I did Level 2 monitoring, investigations, detection rules and threat hunting. My first job was IT support."
+    keys: ["experience", "banking", "penetration", "pentest", "vapt", "audit", "risk", "incident", "hunting", "work", "worked", "bank", "soc", "career", "previous", "background"],
+    answer: "I have more than five years of banking cybersecurity experience across SIEM implementation, Level 2 SOC operations, incident investigation, detection engineering, threat hunting, penetration testing, IT risk and compliance. I implemented IBM QRadar SIEM and also have an earlier background in IT support."
   },
   {
     keys: ["skill", "skills", "tool", "tools", "siem", "splunk", "qradar", "stack", "technology", "tech", "python", "cloud", "aws", "azure"],
-    answer: "I implemented QRadar at Islami Bank, and I've worked with Splunk, LogRhythm, Wazuh, CrowdStrike and Trellix too. For testing I use Burp Suite, ZAP, Nessus and Qualys. There's a longer list in the Skills section. These days it's mostly Python and the CARLA simulator for my PhD."
+    answer: "I implemented IBM QRadar SIEM, and I've worked with Splunk, LogRhythm, Wazuh, CrowdStrike and Trellix too. For testing I use Burp Suite, ZAP, Nessus and Qualys. There's a longer list in the Skills section. These days it's mostly Python and the CARLA simulator for my PhD."
   },
   {
     keys: ["cert", "certification", "certified", "microsoft", "sc-100", "sc-200", "sc100", "sc200", "sc", "ceh", "iso", "27001", "rhcsa", "qualification"],
@@ -445,14 +429,10 @@ const KB = [
     keys: ["language", "languages", "speak", "english", "bangla"],
     answer: "Bangla is my first language, and I work in English."
   },
-  {
-    keys: ["cv", "resume"],
-    answer: "There's a 'Read my CV' button near the top of the page."
-  },
   // Keep this last: specific topics above win a tie
   {
     keys: ["who", "about", "yourself", "introduce", "summary"],
-    answer: "I'm Ibnul. I'm doing a PhD on car security in Wellington, and before this I worked in security at two banks in Bangladesh."
+    answer: "I'm Ibnul. I'm doing a PhD on car security in Wellington, and before this I worked in banking cybersecurity."
   }
 ];
 
